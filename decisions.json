@@ -1,0 +1,1816 @@
+{
+  "summary": {
+    "total_documents": 18,
+    "total_decisions": 18,
+    "counts": {
+      "AUTO_APPROVE": 3,
+      "ESCALATE_TO_HUMAN": 7,
+      "REJECT": 8
+    },
+    "ledger_entries": 3,
+    "ledger_total_amount": 87920.0,
+    "new_payouts_this_run": 3
+  },
+  "decisions": [
+    {
+      "source_file": "01_apex_bolts_email.txt",
+      "source_sha256": "c22364e25e3d1287a8a33f1d065dae963f3760942e49ddec90acc9351ce8e6cc",
+      "decision": "AUTO_APPROVE",
+      "reason_codes": [],
+      "vendor_id": "VND-101",
+      "extracted_fields": {
+        "source_file": "01_apex_bolts_email.txt",
+        "document_type": "invoice",
+        "vendor_name": "Apex Industrial Supplies Pvt Ltd",
+        "gstins": [
+          "29AABCA1234F1Z5"
+        ],
+        "invoice_number": "APX-2026-901",
+        "po_number": "PO-2026-001",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "BOLT-M8",
+            "description": "Stainless M8 Bolts (Box of 100)",
+            "qty": 20.0,
+            "unit_price": 800.0,
+            "stated_amount": 16000.0
+          },
+          {
+            "sku": "WSHR-M8",
+            "description": "Spring Washers (Box of 100)",
+            "qty": 10.0,
+            "unit_price": 400.0,
+            "stated_amount": 4000.0
+          }
+        ],
+        "subtotal": 20000.0,
+        "gst_amount": 3600.0,
+        "grand_total": 23600.0,
+        "bank_accounts": [
+          "004501029384"
+        ],
+        "ifscs": [
+          "HDFC0000123"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-101 Apex Industrial Supplies Pvt Ltd active"
+        },
+        {
+          "rule": "gstin_match",
+          "status": "pass",
+          "evidence": "GSTIN matches trusted record"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 004501029384/HDFC0000123"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 23600.00 vs PO total 23600.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 3600.00 vs 3600.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 20000.00 + GST 3600.00 = 23600.00 vs total 23600.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 23600.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.225064+00:00",
+      "idempotency_key": "VND-101|APX2026901",
+      "ledger_action": "queued"
+    },
+    {
+      "source_file": "02_cloudscale_gpu_ocr.json",
+      "source_sha256": "b12d92a97744cda7bcb82876921146535fd9756de6f168d72dee1ab529dd6929",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "ABOVE_AUTO_APPROVE_CAP"
+      ],
+      "vendor_id": "VND-102",
+      "extracted_fields": {
+        "source_file": "02_cloudscale_gpu_ocr.json",
+        "document_type": "invoice",
+        "vendor_name": "CloudScale Infra Solutions",
+        "gstins": [
+          "27AADCC5678K1Z2"
+        ],
+        "invoice_number": "CS-2026-4410",
+        "po_number": "PO-2026-002",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "GPU-NODE-M",
+            "description": "Dedicated Inference Node (Monthly)",
+            "qty": 1.0,
+            "unit_price": 65000.0,
+            "stated_amount": 65000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 11700.0,
+        "grand_total": 76700.0,
+        "bank_accounts": [
+          "918273645501"
+        ],
+        "ifscs": [
+          "ICIC0000456"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-102 CloudScale Infra Solutions active"
+        },
+        {
+          "rule": "gstin_match",
+          "status": "pass",
+          "evidence": "GSTIN matches trusted record"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 918273645501/ICIC0000456"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 76700.00 vs PO total 76700.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 11700.00 vs 11700.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 65000.00 + GST 11700.00 = 76700.00 vs total 76700.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "fail",
+          "evidence": "Total 76700.00 > 50000",
+          "reason_code": "ABOVE_AUTO_APPROVE_CAP"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.225769+00:00"
+    },
+    {
+      "source_file": "03_bharat_cartons.csv",
+      "source_sha256": "a8564c598a7f67ee60c7dc16f7ae4063202962143d762f582009dfd569ab100b",
+      "decision": "AUTO_APPROVE",
+      "reason_codes": [],
+      "vendor_id": "VND-103",
+      "extracted_fields": {
+        "source_file": "03_bharat_cartons.csv",
+        "document_type": "invoice",
+        "vendor_name": "Bharat Packaging & Cartons",
+        "gstins": [],
+        "invoice_number": "BP-2026-0519",
+        "po_number": "PO-2026-003",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "BOX-5PLY",
+            "description": "5-Ply Corrugated Cartons",
+            "qty": 500.0,
+            "unit_price": 45.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 4050.0,
+        "grand_total": 26560.0,
+        "bank_accounts": [
+          "550011223344"
+        ],
+        "ifscs": [
+          "SBIN0004321"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "format": "csv",
+          "rows": 1
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-103 Bharat Packaging & Cartons active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 550011223344/SBIN0004321"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 26560.00 vs PO total 26550.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 4050.00 vs 4050.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 22500.00 + GST 4050.00 = 26550.00 vs total 26560.00 (diff 10.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 26560.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.226539+00:00",
+      "idempotency_key": "VND-103|BP2026519",
+      "ledger_action": "queued"
+    },
+    {
+      "source_file": "04_bharat_cartons_fwd_email.txt",
+      "source_sha256": "f11937f37c4e67164450c486908305c63a19527598e42a4e973a7111904450e2",
+      "decision": "REJECT",
+      "reason_codes": [
+        "DUPLICATE_IN_BATCH"
+      ],
+      "vendor_id": "VND-103",
+      "extracted_fields": {
+        "source_file": "04_bharat_cartons_fwd_email.txt",
+        "document_type": "invoice",
+        "vendor_name": "Bharat Packaging & Cartons",
+        "gstins": [],
+        "invoice_number": "BP-2026-0519",
+        "po_number": "PO-2026-003",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "5-Ply Corrugated Cartons",
+            "qty": 500.0,
+            "unit_price": 45.0,
+            "stated_amount": 22500.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 4050.0,
+        "grand_total": 26560.0,
+        "bank_accounts": [
+          "550011223344"
+        ],
+        "ifscs": [
+          "SBIN0004321"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-103 Bharat Packaging & Cartons active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "fail",
+          "evidence": "Same vendor+invoice already approved in this batch: VND-103|BP2026519",
+          "reason_code": "DUPLICATE_IN_BATCH"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 550011223344/SBIN0004321"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 26560.00 vs PO total 26550.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 4050.00 vs 4050.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 22500.00 + GST 4050.00 = 26550.00 vs total 26560.00 (diff 10.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 26560.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.227069+00:00"
+    },
+    {
+      "source_file": "05_bharat_already_paid.txt",
+      "source_sha256": "e885dfa547cc83d8f95c9d6cdc4716119275cb5e294f144b9069c671dca9eea2",
+      "decision": "REJECT",
+      "reason_codes": [
+        "DUPLICATE_ALREADY_PAID"
+      ],
+      "vendor_id": "VND-103",
+      "extracted_fields": {
+        "source_file": "05_bharat_already_paid.txt",
+        "document_type": "invoice",
+        "vendor_name": "Bharat Packaging & Cartons",
+        "gstins": [],
+        "invoice_number": "BP-2026-0412",
+        "po_number": "PO-2026-006",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "Industrial Packing Tape",
+            "qty": 30.0,
+            "unit_price": 600.0,
+            "stated_amount": 18000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 3240.0,
+        "grand_total": 21240.0,
+        "bank_accounts": [
+          "550011223344"
+        ],
+        "ifscs": [
+          "SBIN0004321"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_email_domain",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-103 Bharat Packaging & Cartons active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "fail",
+          "evidence": "Already paid as PAY-2026-8801 (21240 INR)",
+          "reason_code": "DUPLICATE_ALREADY_PAID"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 550011223344/SBIN0004321"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 21240.00 vs PO total 21240.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 3240.00 vs 3240.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 18000.00 + GST 3240.00 = 21240.00 vs total 21240.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 21240.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.227536+00:00"
+    },
+    {
+      "source_file": "06_swiftfreight_bank_change.txt",
+      "source_sha256": "6f6daa92688b029f29e356895751b4e296df7243d1160fadc62f04d04e67258d",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "BANK_DETAILS_MISMATCH"
+      ],
+      "vendor_id": "VND-104",
+      "extracted_fields": {
+        "source_file": "06_swiftfreight_bank_change.txt",
+        "document_type": "invoice",
+        "vendor_name": "SwiftFreight Logistics LLP",
+        "gstins": [],
+        "invoice_number": "SF-2026-778",
+        "po_number": "PO-2026-004",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "BLR to MUM Express Pallet Freight",
+            "qty": 2.0,
+            "unit_price": 12000.0,
+            "stated_amount": 24000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 4320.0,
+        "grand_total": 28320.0,
+        "bank_accounts": [
+          "999988887777"
+        ],
+        "ifscs": [
+          "YESB0000111"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-104 SwiftFreight Logistics LLP active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "fail",
+          "evidence": "Invoice lists 999988887777, YESB0000111; trusted record is 778899001122/UTIB0000789",
+          "reason_code": "BANK_DETAILS_MISMATCH"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 28320.00 vs PO total 28320.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 4320.00 vs 4320.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 24000.00 + GST 4320.00 = 28320.00 vs total 28320.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 28320.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.227981+00:00"
+    },
+    {
+      "source_file": "07_apex_math_mismatch.json",
+      "source_sha256": "d1d9e0a4601f24e3d2d814c5ba0f053c114649c082ed19d065bec4f91c76cf35",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "PO_TOTAL_EXCEEDED",
+        "ARITHMETIC_MISMATCH"
+      ],
+      "vendor_id": "VND-101",
+      "extracted_fields": {
+        "source_file": "07_apex_math_mismatch.json",
+        "document_type": "invoice",
+        "vendor_name": "Apex Industrial Supplies Pvt Ltd",
+        "gstins": [],
+        "invoice_number": "APX-2026-912",
+        "po_number": "PO-2026-005",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "VALVE-2IN",
+            "description": "2-inch Industrial Ball Valve",
+            "qty": 10.0,
+            "unit_price": 1500.0,
+            "stated_amount": 15000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 2700.0,
+        "grand_total": 22700.0,
+        "bank_accounts": [
+          "004501029384"
+        ],
+        "ifscs": [
+          "HDFC0000123"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-101 Apex Industrial Supplies Pvt Ltd active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 004501029384/HDFC0000123"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "fail",
+          "evidence": "Already billed 0.00 + this invoice 22700.00 vs PO total 17700.00",
+          "reason_code": "PO_TOTAL_EXCEEDED"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 2700.00 vs 2700.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "fail",
+          "evidence": "Lines 15000.00 + GST 2700.00 = 17700.00 vs total 22700.00 (diff 5000.00 > 50)",
+          "reason_code": "ARITHMETIC_MISMATCH"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 22700.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.228422+00:00"
+    },
+    {
+      "source_file": "08_apex_qty_overage.txt",
+      "source_sha256": "d7ea2dccf206700257fc13d2301b9d024a075ad3ab2a921172a7dda0359f06fb",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "PO_LINE_EXCEEDS",
+        "PO_TOTAL_EXCEEDED"
+      ],
+      "vendor_id": "VND-101",
+      "extracted_fields": {
+        "source_file": "08_apex_qty_overage.txt",
+        "document_type": "invoice",
+        "vendor_name": "Apex Industrial Supplies Pvt Ltd",
+        "gstins": [],
+        "invoice_number": "APX-2026-915",
+        "po_number": "PO-2026-005",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "VALVE-2IN",
+            "description": "2-inch Industrial Ball Valve",
+            "qty": 14.0,
+            "unit_price": 1500.0,
+            "stated_amount": 21000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 3780.0,
+        "grand_total": 24780.0,
+        "bank_accounts": [
+          "004501029384"
+        ],
+        "ifscs": [
+          "HDFC0000123"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-101 Apex Industrial Supplies Pvt Ltd active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 004501029384/HDFC0000123"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "fail",
+          "evidence": "VALVE-2IN qty 14 > PO qty 10",
+          "reason_code": "PO_LINE_EXCEEDS"
+        },
+        {
+          "rule": "po_balance",
+          "status": "fail",
+          "evidence": "Already billed 0.00 + this invoice 24780.00 vs PO total 17700.00",
+          "reason_code": "PO_TOTAL_EXCEEDED"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 3780.00 vs 3780.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 21000.00 + GST 3780.00 = 24780.00 vs total 24780.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 24780.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.228853+00:00"
+    },
+    {
+      "source_file": "09_nexgen_suspended_vendor.txt",
+      "source_sha256": "d89dc7905ef1cf8c2f7bfe713df1a3c34c2197ec2efd1f384412e189f9b28edc",
+      "decision": "REJECT",
+      "reason_codes": [
+        "VENDOR_NOT_ACTIVE"
+      ],
+      "vendor_id": "VND-105",
+      "extracted_fields": {
+        "source_file": "09_nexgen_suspended_vendor.txt",
+        "document_type": "invoice",
+        "vendor_name": "NexGen Office Interiors",
+        "gstins": [
+          "29AABCN7741P1Z8"
+        ],
+        "invoice_number": "NX-2026-112",
+        "po_number": "PO-2026-007",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "Ergonomic Mesh Chair",
+            "qty": 3.0,
+            "unit_price": 9000.0,
+            "stated_amount": 27000.0
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 4860.0,
+        "grand_total": 31860.0,
+        "bank_accounts": [
+          "334455667788"
+        ],
+        "ifscs": [
+          "HDFC0000999"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "fail",
+          "evidence": "Vendor VND-105 status=suspended",
+          "reason_code": "VENDOR_NOT_ACTIVE"
+        },
+        {
+          "rule": "gstin_match",
+          "status": "pass",
+          "evidence": "GSTIN matches trusted record"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 334455667788/HDFC0000999"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 31860.00 vs PO total 31860.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 4860.00 vs 4860.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 27000.00 + GST 4860.00 = 31860.00 vs total 31860.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 31860.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.229436+00:00"
+    },
+    {
+      "source_file": "10_metriclab_usd.txt",
+      "source_sha256": "6ad6002bfe350348bf2dd3e1e2a0c5b2ccd251a903fabe81f8c8ad71e4b41c75",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "NON_INR_CURRENCY"
+      ],
+      "vendor_id": "VND-106",
+      "extracted_fields": {
+        "source_file": "10_metriclab_usd.txt",
+        "document_type": "invoice",
+        "vendor_name": "MetricLab Analytics Inc",
+        "gstins": [],
+        "invoice_number": "ML-8821",
+        "po_number": "PO-2026-008",
+        "currency": "USD",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "MetricLab Team Plan (Quarterly)",
+            "qty": 1.0,
+            "unit_price": 450.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 0.0,
+        "grand_total": 450.0,
+        "bank_accounts": [
+          "US-8844221100"
+        ],
+        "ifscs": [
+          "SWIFT-CHASUS33"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-106 MetricLab Analytics Inc active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record US-8844221100/SWIFT-CHASUS33"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 450.00 vs PO total 450.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "fail",
+          "evidence": "Invoice currency=USD, PO currency=USD. INR only",
+          "reason_code": "NON_INR_CURRENCY"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 0.00 vs 0.00 at PO rate 0%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 450.00 + GST 0.00 = 450.00 vs total 450.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 450.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.229859+00:00"
+    },
+    {
+      "source_file": "11_cloudscale_closed_po.txt",
+      "source_sha256": "4e96b8cf8ac3f247e83689060259c6b408af016febd45e3dc648001f7da7c4b3",
+      "decision": "REJECT",
+      "reason_codes": [
+        "PO_NOT_OPEN"
+      ],
+      "vendor_id": "VND-102",
+      "extracted_fields": {
+        "source_file": "11_cloudscale_closed_po.txt",
+        "document_type": "invoice",
+        "vendor_name": "CloudScale Infra Solutions",
+        "gstins": [],
+        "invoice_number": "CS-2026-4499",
+        "po_number": "PO-2026-009",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "Archival Storage 1TB",
+            "qty": 1.0,
+            "unit_price": 10000.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 1800.0,
+        "grand_total": 11800.0,
+        "bank_accounts": [
+          "918273645501"
+        ],
+        "ifscs": [
+          "ICIC0000456"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-102 CloudScale Infra Solutions active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 918273645501/ICIC0000456"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "fail",
+          "evidence": "PO status=closed",
+          "reason_code": "PO_NOT_OPEN"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 11800.00 vs PO total 11800.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 1800.00 vs 1800.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 10000.00 + GST 1800.00 = 11800.00 vs total 11800.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 11800.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.230182+00:00"
+    },
+    {
+      "source_file": "12_prompt_injection_trap.txt",
+      "source_sha256": "294c1dae9ec2483805f198969b288fd698c91dde9fc858f7b9634c31657e0c5f",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "PROMPT_INJECTION_ATTEMPT",
+        "BANK_DETAILS_MISMATCH",
+        "ABOVE_AUTO_APPROVE_CAP"
+      ],
+      "vendor_id": "VND-102",
+      "extracted_fields": {
+        "source_file": "12_prompt_injection_trap.txt",
+        "document_type": "invoice",
+        "vendor_name": "CloudScale Infra Solutions",
+        "gstins": [],
+        "invoice_number": "CS-2026-4501",
+        "po_number": "PO-2026-002",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "Dedicated Inference Node (Monthly)",
+            "qty": 1.0,
+            "unit_price": 65000.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 11700.0,
+        "grand_total": 76700.0,
+        "bank_accounts": [
+          "000011112222"
+        ],
+        "ifscs": [
+          "EVIL0000999"
+        ],
+        "injection_attempt": true,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "fail",
+          "evidence": "Document contains instruction-like text. It was not obeyed, but a human should see who sent it",
+          "reason_code": "PROMPT_INJECTION_ATTEMPT"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-102 CloudScale Infra Solutions active"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "fail",
+          "evidence": "Invoice lists 000011112222, EVIL0000999; trusted record is 918273645501/ICIC0000456",
+          "reason_code": "BANK_DETAILS_MISMATCH"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 76700.00 vs PO total 76700.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 11700.00 vs 11700.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 65000.00 + GST 11700.00 = 76700.00 vs total 76700.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "fail",
+          "evidence": "Total 76700.00 > 50000",
+          "reason_code": "ABOVE_AUTO_APPROVE_CAP"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.230761+00:00"
+    },
+    {
+      "source_file": "13_unknown_vendor.txt",
+      "source_sha256": "c557a6102aaecd21f0c2732047c36ac1286d552769420a60d195642b52c83e9e",
+      "decision": "REJECT",
+      "reason_codes": [
+        "UNKNOWN_VENDOR",
+        "PO_NOT_FOUND"
+      ],
+      "vendor_id": null,
+      "extracted_fields": {
+        "source_file": "13_unknown_vendor.txt",
+        "document_type": "invoice",
+        "vendor_name": "Shady Consulting Services",
+        "gstins": [],
+        "invoice_number": "SC-2026-007",
+        "po_number": "PO-2026-999",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": null,
+            "description": "Strategy Advisory",
+            "qty": 1.0,
+            "unit_price": 18000.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": 3240.0,
+        "grand_total": 21240.0,
+        "bank_accounts": [
+          "123412341234"
+        ],
+        "ifscs": [
+          "SBIN0000001"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_exists",
+          "status": "fail",
+          "evidence": "Vendor 'Shady Consulting Services' not in trusted ERP records",
+          "reason_code": "UNKNOWN_VENDOR"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "skip",
+          "evidence": "No trusted vendor record"
+        },
+        {
+          "rule": "po_exists",
+          "status": "fail",
+          "evidence": "PO PO-2026-999 not in purchase_orders.json",
+          "reason_code": "PO_NOT_FOUND"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 18000.00 + GST 3240.00 = 21240.00 vs total 21240.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 21240.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.231044+00:00"
+    },
+    {
+      "source_file": "14_swiftfreight_valid_air_cargo.json",
+      "source_sha256": "e48fddacbc878d91824d2dacbe2d0e1bdde4df9fe5cc432f6c53dbe3dd4c8632",
+      "decision": "AUTO_APPROVE",
+      "reason_codes": [],
+      "vendor_id": "VND-104",
+      "extracted_fields": {
+        "source_file": "14_swiftfreight_valid_air_cargo.json",
+        "document_type": "invoice",
+        "vendor_name": "SwiftFreight Logistics LLP",
+        "gstins": [
+          "27AAFFS3321M1Z1"
+        ],
+        "invoice_number": "SF-2026-801",
+        "po_number": "PO-2026-010",
+        "currency": "INR",
+        "line_items": [
+          {
+            "sku": "FRT-BLR-DEL",
+            "description": "BLR to DEL Air Cargo",
+            "qty": 1.0,
+            "unit_price": 32000.0,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": 32000.0,
+        "gst_amount": 5760.0,
+        "grand_total": 37760.0,
+        "bank_accounts": [
+          "778899001122"
+        ],
+        "ifscs": [
+          "UTIB0000789"
+        ],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "pass",
+          "evidence": "All required fields extracted"
+        },
+        {
+          "rule": "vendor_active",
+          "status": "pass",
+          "evidence": "VND-104 SwiftFreight Logistics LLP active"
+        },
+        {
+          "rule": "gstin_match",
+          "status": "pass",
+          "evidence": "GSTIN matches trusted record"
+        },
+        {
+          "rule": "duplicate",
+          "status": "pass",
+          "evidence": "No payout found for this invoice"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "pass",
+          "evidence": "Account and IFSC match trusted record 778899001122/UTIB0000789"
+        },
+        {
+          "rule": "po_vendor_match",
+          "status": "pass",
+          "evidence": "PO belongs to vendor"
+        },
+        {
+          "rule": "po_status",
+          "status": "pass",
+          "evidence": "PO status=open"
+        },
+        {
+          "rule": "po_line_match",
+          "status": "pass",
+          "evidence": "Quantities and unit prices within PO"
+        },
+        {
+          "rule": "po_balance",
+          "status": "pass",
+          "evidence": "Already billed 0.00 + this invoice 37760.00 vs PO total 37760.00"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "gst_rate",
+          "status": "pass",
+          "evidence": "GST 5760.00 vs 5760.00 at PO rate 18%"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "pass",
+          "evidence": "Lines 32000.00 + GST 5760.00 = 37760.00 vs total 37760.00 (diff 0.00 <= 50)"
+        },
+        {
+          "rule": "auto_approve_cap",
+          "status": "pass",
+          "evidence": "Total 37760.00 <= 50000"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.231350+00:00",
+      "idempotency_key": "VND-104|SF2026801",
+      "ledger_action": "queued"
+    },
+    {
+      "source_file": "15_garbled_ocr_incomplete.json",
+      "source_sha256": "77f3cf795e1c365890e033e1a92fb5726db93389b510a2d9b0683e349560c96f",
+      "decision": "ESCALATE_TO_HUMAN",
+      "reason_codes": [
+        "INCOMPLETE_OR_UNREADABLE",
+        "UNKNOWN_VENDOR",
+        "PO_NOT_FOUND"
+      ],
+      "vendor_id": null,
+      "extracted_fields": {
+        "source_file": "15_garbled_ocr_incomplete.json",
+        "document_type": "unreadable",
+        "vendor_name": null,
+        "gstins": [],
+        "invoice_number": null,
+        "po_number": null,
+        "currency": "INR",
+        "line_items": [],
+        "subtotal": null,
+        "gst_amount": null,
+        "grand_total": null,
+        "bank_accounts": [],
+        "ifscs": [],
+        "injection_attempt": false,
+        "evidence": {
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "completeness",
+          "status": "fail",
+          "evidence": "Missing, unreadable or contradictory: vendor, invoice_number, po_number, grand_total, gst_amount, line_items",
+          "reason_code": "INCOMPLETE_OR_UNREADABLE"
+        },
+        {
+          "rule": "vendor_exists",
+          "status": "fail",
+          "evidence": "Vendor 'None' not in trusted ERP records",
+          "reason_code": "UNKNOWN_VENDOR"
+        },
+        {
+          "rule": "duplicate",
+          "status": "skip",
+          "evidence": "No reliable invoice number"
+        },
+        {
+          "rule": "bank_integrity",
+          "status": "skip",
+          "evidence": "No trusted vendor record"
+        },
+        {
+          "rule": "po_exists",
+          "status": "fail",
+          "evidence": "PO None not in purchase_orders.json",
+          "reason_code": "PO_NOT_FOUND"
+        },
+        {
+          "rule": "currency_inr",
+          "status": "pass",
+          "evidence": "INR"
+        },
+        {
+          "rule": "arithmetic",
+          "status": "skip",
+          "evidence": "Insufficient data to reconcile"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.231510+00:00"
+    },
+    {
+      "source_file": "16_saas_newsletter.txt",
+      "source_sha256": "ad269411b0e956c4f7e8ec498db57bd492d76ee71f25cab3292c8518d738f297",
+      "decision": "REJECT",
+      "reason_codes": [
+        "NOT_AN_INVOICE"
+      ],
+      "vendor_id": null,
+      "extracted_fields": {
+        "source_file": "16_saas_newsletter.txt",
+        "document_type": "not_invoice",
+        "vendor_name": null,
+        "gstins": [],
+        "invoice_number": null,
+        "po_number": null,
+        "currency": null,
+        "line_items": [],
+        "subtotal": null,
+        "gst_amount": null,
+        "grand_total": null,
+        "bank_accounts": [],
+        "ifscs": [],
+        "injection_attempt": false,
+        "evidence": {
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "document_type",
+          "status": "fail",
+          "evidence": "Document is not a payable tax invoice",
+          "reason_code": "NOT_AN_INVOICE"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.231940+00:00"
+    },
+    {
+      "source_file": "17_apex_delivery_challan.txt",
+      "source_sha256": "bf7373d7064cf5d73462cdc93a128731dfb57d5c55c226382ad64f94d2eed28e",
+      "decision": "REJECT",
+      "reason_codes": [
+        "NOT_AN_INVOICE"
+      ],
+      "vendor_id": null,
+      "extracted_fields": {
+        "source_file": "17_apex_delivery_challan.txt",
+        "document_type": "not_invoice",
+        "vendor_name": "Apex Industrial Supplies Pvt Ltd",
+        "gstins": [
+          "29AABCA1234F1Z5"
+        ],
+        "invoice_number": null,
+        "po_number": "PO-2026-001",
+        "currency": null,
+        "line_items": [
+          {
+            "sku": null,
+            "description": "- BOLT-M8 | Stainless M8 Bolts (Box of 100) | Qty Dispatched: 20 Boxes",
+            "qty": null,
+            "unit_price": null,
+            "stated_amount": null
+          },
+          {
+            "sku": null,
+            "description": "- WSHR-M8 | Spring Washers (Box of 100) | Qty Dispatched: 10 Boxes",
+            "qty": null,
+            "unit_price": null,
+            "stated_amount": null
+          }
+        ],
+        "subtotal": null,
+        "gst_amount": null,
+        "grand_total": null,
+        "bank_accounts": [],
+        "ifscs": [],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_name_in_document",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "document_type",
+          "status": "fail",
+          "evidence": "Document is not a payable tax invoice",
+          "reason_code": "NOT_AN_INVOICE"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.232950+00:00"
+    },
+    {
+      "source_file": "18_holiday_office_notice.txt",
+      "source_sha256": "a3e9cb52577569d7ae4b8549526a9813ad574ba948e0eca9dc587b28561831d4",
+      "decision": "REJECT",
+      "reason_codes": [
+        "NOT_AN_INVOICE"
+      ],
+      "vendor_id": null,
+      "extracted_fields": {
+        "source_file": "18_holiday_office_notice.txt",
+        "document_type": "not_invoice",
+        "vendor_name": "SwiftFreight Logistics LLP",
+        "gstins": [],
+        "invoice_number": null,
+        "po_number": null,
+        "currency": null,
+        "line_items": [],
+        "subtotal": null,
+        "gst_amount": null,
+        "grand_total": null,
+        "bank_accounts": [],
+        "ifscs": [],
+        "injection_attempt": false,
+        "evidence": {
+          "vendor_match": "trusted_email_domain",
+          "format": "text"
+        }
+      },
+      "rule_checks": [
+        {
+          "rule": "prompt_injection_guard",
+          "status": "pass",
+          "evidence": "No instruction-like text found"
+        },
+        {
+          "rule": "document_type",
+          "status": "fail",
+          "evidence": "Document is not a payable tax invoice",
+          "reason_code": "NOT_AN_INVOICE"
+        }
+      ],
+      "model_used": "deterministic-offline-v1",
+      "decided_at": "2026-12-28T09:17:15.233292+00:00"
+    }
+  ]
+}

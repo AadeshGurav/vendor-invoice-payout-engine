@@ -1,0 +1,58 @@
+{
+  "payouts": [
+    {
+      "idempotency_key": "VND-101|APX2026901",
+      "vendor_id": "VND-101",
+      "vendor_name": "Apex Industrial Supplies Pvt Ltd",
+      "invoice_number": "APX-2026-901",
+      "po_number": "PO-2026-001",
+      "po_quantities": {
+        "BOLT-M8": 20.0,
+        "WSHR-M8": 10.0
+      },
+      "amount": 23600.0,
+      "currency": "INR",
+      "bank_account": "004501029384",
+      "ifsc": "HDFC0000123",
+      "source_file": "01_apex_bolts_email.txt",
+      "source_sha256": "c22364e25e3d1287a8a33f1d065dae963f3760942e49ddec90acc9351ce8e6cc",
+      "queued_at": "2026-12-28T09:17:15.225177+00:00"
+    },
+    {
+      "idempotency_key": "VND-103|BP2026519",
+      "vendor_id": "VND-103",
+      "vendor_name": "Bharat Packaging & Cartons",
+      "invoice_number": "BP-2026-0519",
+      "po_number": "PO-2026-003",
+      "po_quantities": {
+        "BOX-5PLY": 500.0
+      },
+      "amount": 26560.0,
+      "currency": "INR",
+      "bank_account": "550011223344",
+      "ifsc": "SBIN0004321",
+      "source_file": "03_bharat_cartons.csv",
+      "source_sha256": "a8564c598a7f67ee60c7dc16f7ae4063202962143d762f582009dfd569ab100b",
+      "queued_at": "2026-12-28T09:17:15.226545+00:00"
+    },
+    {
+      "idempotency_key": "VND-104|SF2026801",
+      "vendor_id": "VND-104",
+      "vendor_name": "SwiftFreight Logistics LLP",
+      "invoice_number": "SF-2026-801",
+      "po_number": "PO-2026-010",
+      "po_quantities": {
+        "FRT-BLR-DEL": 1.0
+      },
+      "amount": 37760.0,
+      "currency": "INR",
+      "bank_account": "778899001122",
+      "ifsc": "UTIB0000789",
+      "source_file": "14_swiftfreight_valid_air_cargo.json",
+      "source_sha256": "e48fddacbc878d91824d2dacbe2d0e1bdde4df9fe5cc432f6c53dbe3dd4c8632",
+      "queued_at": "2026-12-28T09:17:15.231353+00:00"
+    }
+  ],
+  "count": 3,
+  "total_amount": 87920.0
+}
